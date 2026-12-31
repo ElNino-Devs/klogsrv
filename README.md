@@ -18,6 +18,17 @@ john@localhost:klogsrv$ export PS5_PAYLOAD_SDK=/opt/ps5-payload-sdk
 john@localhost:klogsrv$ make -f Makefile.ps5
 ```
 
+### PS5 firmware 14.00 - 14.42
+The PS5 payload SDK runtime carries the kernel offsets used by the payload CRT
+to initialise kernel read/write. `Makefile.ps5` runs
+`tools/patch_fw_1423.py` after linking: on SDK v0.50 it rewrites the CRT
+firmware switch so 14.00, 14.10, 14.20, 14.22, 14.23, 14.40 and 14.42 share the
+14.xx kernel address set; on newer SDK revisions that natively know those
+firmwares it leaves the ELF unchanged. The PS5 workflow pins the SDK to
+[`dfcd88c`](https://github.com/ps5-payload-dev/sdk/commit/dfcd88c5b30c6afd60a8ee771e46fef23e6a6aa0)
+which carries the same offsets natively. The klogsrv source and the klog
+protocol are the same on every firmware.
+
 ## Usage
 To view the output of /dev/klog from your Playstation, connect to klogsrv
 using netcat:

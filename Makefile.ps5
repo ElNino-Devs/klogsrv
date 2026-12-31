@@ -27,11 +27,13 @@ ELF := klogsrv-ps5.elf
 
 VERSION_TAG := $(shell git describe --abbrev=6 --dirty --always --tags)
 CFLAGS := -Wall -Werror -DVERSION_TAG=\"$(VERSION_TAG)\"
+PYTHON ?= python3
 
 all: $(ELF)
 
 $(ELF): main.c
 	$(CC) $(CFLAGS) -o $@ $^
+	$(PYTHON) tools/patch_fw_1423.py $@
 
 clean:
 	rm -f $(ELF)

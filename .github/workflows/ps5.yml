@@ -20,6 +20,8 @@ jobs:
       uses: actions/checkout@v3
       with:
         repository: ps5-payload-dev/sdk
+        # SDK revision with kernel offsets for PS5 firmware 14.00-14.42.
+        ref: dfcd88c5b30c6afd60a8ee771e46fef23e6a6aa0
         path: sdk
 
     - name: Setup SDK
